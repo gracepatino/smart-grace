@@ -742,6 +742,30 @@
         font-size: 40px;
       }
     }
+  
+    .nav-link {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: #cbd5e1;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 14px;
+      cursor: pointer;
+      font-size: 14px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      background: rgba(255,255,255,0.10);
+      color: #fff;
+    }
+
   </style>
 </head>
 <body>
@@ -758,33 +782,31 @@
           </div>
 
           <nav class="nav" aria-label="Navegación del prototipo">
-            <button class="active" data-target="home">🏠 Inicio</button>
-            <button data-target="upload">📂 Carga de datos</button>
-            <button data-target="processing">⚙️ Procesamiento IA</button>
-            <button data-target="results">📊 Resultados</button>
-            <button data-target="recommendations">🤖 Recomendaciones</button>
-            <button data-target="automation">🔁 Automatización</button>
+            <a class="nav-link active" href="index.html">🏠 Inicio</a>
+            <a class="nav-link" href="carga.html">📂 Carga de datos</a>
+            <a class="nav-link" href="procesamiento.html">⚙️ Procesamiento IA</a>
+            <a class="nav-link" href="resultados.html">📊 Resultados</a>
+            <a class="nav-link" href="recomendaciones.html">🤖 Recomendaciones</a>
+            <a class="nav-link" href="automatizacion.html">🔁 Automatización</a>
           </nav>
         </div>
         <div class="sidebar-footer">
           Prototipo navegable para validar propuesta de valor, facilidad de uso y automatización de procesos de calidad de datos.
         </div>
       </aside>
-
       <section class="content">
         <header class="topbar">
           <div class="badge">✨ Demo navegable</div>
           <div class="user-pill"><div class="avatar">GP</div>Usuario no técnico</div>
         </header>
-
         <section id="home" class="screen active">
           <div class="hero">
             <div>
               <h2>Convierte datos caóticos en decisiones claras</h2>
               <p class="lead">Smart-Grace ayuda a empresas que desean implementar analítica o inteligencia artificial a integrar, limpiar y preparar datos provenientes de múltiples sistemas sin depender de procesos manuales complejos.</p>
               <div class="actions">
-                <button class="btn btn-primary" data-target="upload">Probar demo</button>
-                <button class="btn btn-secondary" data-target="results">Ver resultado esperado</button>
+                <button class="btn btn-primary" onclick="window.location.href='carga.html'">Probar demo</button>
+                <button class="btn btn-secondary" onclick="window.location.href='resultados.html'">Ver resultado esperado</button>
               </div>
               <p class="microcopy">Diseñado para usuarios empresariales que no quieren pelearse con la tecnología antes del primer café.</p>
             </div>
@@ -799,408 +821,10 @@
           </div>
         </section>
 
-        <section id="upload" class="screen">
-          <div class="screen-header">
-            <h2>Sube o conecta tus datos</h2>
-            <p>El usuario puede cargar archivos o conectar sistemas empresariales. La experiencia está pensada para reducir la fricción inicial y guiar paso a paso.</p>
-          </div>
-
-
-
-          <div class="connector-grid">
-            <div class="connector" data-source="crm"><strong>CRM</strong><span>Conectar →</span></div>
-            <div class="connector" data-source="erp"><strong>ERP</strong><span>Conectar →</span></div>
-            <div class="connector" data-source="excel"><strong>Excel</strong><span>Subir →</span></div>
-            <div class="connector" data-source="database"><strong>Base de datos</strong><span>Conectar →</span></div>
-          </div>
-
-          <div id="crm-panel" class="source-panel">
-            <h3>Selecciona el CRM que deseas conectar</h3>
-            <p>Smart-Grace puede iniciar la lectura de clientes, oportunidades y actividades comerciales para detectar duplicados, campos incompletos e inconsistencias.</p>
-            <div class="option-grid">
-              <div class="source-option">Salesforce <span>CRM empresarial</span></div>
-              <div class="source-option">HubSpot <span>Marketing y ventas</span></div>
-              <div class="source-option">Dynamics 365 <span>Microsoft CRM</span></div>
-            </div>
-          </div>
-
-          <div id="erp-panel" class="source-panel">
-            <h3>Selecciona el ERP que deseas conectar</h3>
-            <p>La conexión permite comparar información operativa y financiera contra los datos comerciales para encontrar diferencias entre sistemas.</p>
-            <div class="option-grid">
-              <div class="source-option">SAP <span>Operación empresarial</span></div>
-              <div class="source-option">Oracle NetSuite <span>ERP cloud</span></div>
-              <div class="source-option">Odoo <span>ERP flexible</span></div>
-            </div>
-          </div>
-
-          <div id="excel-panel" class="source-panel">
-            <h3>Sube un archivo Excel</h3>
-            <p>Ideal para validar archivos manuales, reportes exportados o bases temporales usadas por los equipos antes de integrarlas a un proceso automatizado.</p>
-            <div class="file-drop-mini">
-              📎 Selecciona o arrastra un archivo .xlsx<br />
-              <span class="microcopy">Ejemplo: Clientes_marzo.xlsx, Ventas_Q1.xlsx, Reporte_CRM.xlsx</span>
-            </div>
-          </div>
-
-          <div id="database-panel" class="source-panel">
-            <h3>Selecciona el tipo de base de datos</h3>
-            <p>Permite conectar fuentes estructuradas para revisar consistencia, completitud y calidad antes de usarlas en analítica o modelos de IA.</p>
-            <div class="option-grid">
-              <div class="source-option">PostgreSQL <span>Relacional</span></div>
-              <div class="source-option">MySQL <span>Relacional</span></div>
-              <div class="source-option">SQL Server <span>Empresarial</span></div>
-            </div>
-          </div>
-
-          <div class="next-area">
-            <button class="btn btn-secondary" data-target="home">Atrás</button>
-            <button class="btn btn-primary" data-target="processing">Procesar datos</button>
-          </div>
-        </section>
-
-        <section id="processing" class="screen">
-          <div class="processing-wrap">
-            <div>
-              <div class="orb"></div>
-              <div class="screen-header" style="margin:auto; text-align:center;">
-                <h2>Procesando con IA</h2>
-                <p>Smart-Grace identifica inconsistencias, unifica formatos, detecta duplicados y prepara los datos para análisis.</p>
-              </div>
-              <div class="progress"><span></span></div>
-              <div class="checks">
-                <div class="check"><span>✔</span> Detectando inconsistencias entre CRM y ERP</div>
-                <div class="check"><span>✔</span> Unificando formatos de cliente y producto</div>
-                <div class="check"><span>✔</span> Eliminando duplicados recurrentes</div>
-                <div class="check"><span>✔</span> Generando recomendaciones accionables</div>
-              </div>
-              <button class="btn btn-primary" data-target="results">Ver resultados</button>
-            </div>
-          </div>
-        </section>
-
-        <section id="results" class="screen">
-          <div class="screen-header">
-            <h2>Tus datos están listos</h2>
-            <p>La plataforma muestra resultados simples y accionables para que los equipos puedan tomar decisiones sin revisar archivos manualmente durante horas.</p>
-          </div>
-
-          <div class="cards-grid">
-            <div class="data-card">
-              <div class="label">Datos procesados</div>
-              <div class="number">1.245</div>
-              <div class="hint">+3 fuentes integradas</div>
-            </div>
-            <div class="data-card">
-              <div class="label">Inconsistencias detectadas</div>
-              <div class="number">23</div>
-              <div class="hint" style="color:var(--warning);">Requieren revisión</div>
-            </div>
-            <div class="data-card">
-              <div class="label">Calidad de datos</div>
-              <div class="number">92%</div>
-              <div class="hint">Lista para análisis</div>
-            </div>
-          </div>
-
-          <div class="panel">
-            <table class="table">
-              <thead>
-                <tr>
-                  <th>Hallazgo</th>
-                  <th>Impacto</th>
-                  <th>Estado</th>
-                  <th>Acciones</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Clientes duplicados</td>
-                  <td>Puede afectar reportes comerciales</td>
-                  <td><span class="tag tag-warning">Revisar</span></td>
-                  <td>
-                    <select class="action-select">
-                      <option>Seleccionar</option>
-                      <option>Revisar manualmente</option>
-                      <option>Aceptar corrección</option>
-                      <option>Completar datos</option>
-                      <option>Crear regla automática</option>
-                    </select>
-                  </td>
-                </tr>
-                <tr>
-                  <td>Formato de fecha inconsistente</td>
-                  <td>Dificulta análisis histórico</td>
-                  <td><span class="tag tag-blue">Corregido</span></td>
-                  <td>
-                    <select class="action-select">
-                      <option>Seleccionar</option>
-                      <option>Aceptar corrección</option>
-                      <option>Revisar manualmente</option>
-                      <option>Crear regla automática</option>
-                    </select>
-                  </td>
-                </tr>
-                <tr>
-                  <td>Campos obligatorios vacíos</td>
-                  <td>Reduce calidad del modelo IA</td>
-                  <td><span class="tag tag-success">Priorizado</span></td>
-                  <td>
-                    <select class="action-select">
-                      <option>Seleccionar</option>
-                      <option>Completar datos</option>
-                      <option>Revisar manualmente</option>
-                      <option>Crear regla automática</option>
-                    </select>
-                  </td>
-                </tr>
-                <tr>
-                  <td>Inconsistencia CRM vs ERP</td>
-                  <td>Puede generar diferencias en reportes financieros</td>
-                  <td><span class="tag tag-warning">Revisar</span></td>
-                  <td>
-                    <select class="action-select">
-                      <option>Seleccionar</option>
-                      <option>Comparar fuentes</option>
-                      <option>Revisar manualmente</option>
-                      <option>Crear alerta</option>
-                    </select>
-                  </td>
-                </tr>
-                <tr>
-                  <td>Valores fuera de rango</td>
-                  <td>Puede afectar predicciones o análisis de IA</td>
-                  <td><span class="tag tag-success">Priorizado</span></td>
-                  <td>
-                    <select class="action-select">
-                      <option>Seleccionar</option>
-                      <option>Crear regla automática</option>
-                      <option>Revisar manualmente</option>
-                      <option>Ignorar temporalmente</option>
-                    </select>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <p class="microcopy" style="margin-top:16px; line-height:1.55;">
-            👉 Estos hallazgos no solo informan: sirven para decidir qué hacer después. Según el estado, el usuario puede revisar datos críticos, aceptar correcciones automáticas, priorizar problemas de alto impacto o activar reglas de automatización para evitar que los errores vuelvan a repetirse.
-          </p>
-
-          <div class="next-area">
-            <button class="btn btn-secondary" data-target="upload">Atrás</button>
-            <button class="btn btn-primary" data-target="recommendations">Ver recomendaciones</button>
-          </div>
-        </section>
-
-        <section id="recommendations" class="screen">
-          <div class="screen-header">
-            <h2>Recomendaciones inteligentes</h2>
-            <p>La solución no solo muestra errores: propone acciones claras para mejorar la calidad de los datos y reducir trabajo operativo.</p>
-          </div>
-
-          <div class="recommendations-grid">
-            <div class="recommendation" data-recommendation="standardize-client">
-              <div class="rec-icon">🧹</div>
-              <div>
-                <h3>Estandarizar campo “Cliente”</h3>
-                <p>Se encontraron variaciones de nombre para el mismo cliente. Recomendamos aplicar una regla de normalización automática.</p>
-              </div>
-              <span class="tag tag-blue">Alta prioridad</span>
-            </div>
-            <div id="standardize-client-detail" class="recommendation-detail">
-              <strong>Acciones disponibles</strong>
-              <div class="recommendation-actions">
-                <select class="action-select">
-                  <option>Seleccionar</option>
-                  <option>Cambiar tipo de campo</option>
-                  <option>Dividir campo</option>
-                  <option>Crear regla de normalización</option>
-                </select>
-                <select class="action-select">
-                  <option>Aplicar a</option>
-                  <option>Solo registros seleccionados</option>
-                  <option>Todos los registros similares</option>
-                </select>
-                <select class="action-select">
-                  <option>Frecuencia</option>
-                  <option>Una vez</option>
-                  <option>Automático diario</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="recommendation" data-recommendation="automate-crm">
-              <div class="rec-icon">🔗</div>
-              <div>
-                <h3>Automatizar integración con CRM</h3>
-                <p>Los errores se repiten cuando los datos se cargan manualmente. Una integración programada puede reducir la intervención humana.</p>
-              </div>
-              <span class="tag tag-success">Ahorro alto</span>
-            </div>
-            <div id="automate-crm-detail" class="recommendation-detail">
-              <strong>Acciones disponibles</strong>
-              <div class="recommendation-actions">
-                <select class="action-select">
-                  <option>Seleccionar</option>
-                  <option>Programar sincronización</option>
-                  <option>Validar antes de importar</option>
-                  <option>Crear regla de deduplicación</option>
-                </select>
-                <select class="action-select">
-                  <option>Frecuencia</option>
-                  <option>Diaria</option>
-                  <option>Semanal</option>
-                  <option>Mensual</option>
-                </select>
-                <select class="action-select">
-                  <option>Notificar a</option>
-                  <option>Equipo de datos</option>
-                  <option>Equipo comercial</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="recommendation" data-recommendation="critical-alert">
-              <div class="rec-icon">⚠️</div>
-              <div>
-                <h3>Crear alerta para campos críticos vacíos</h3>
-                <p>Campos incompletos afectan la calidad de reportes y modelos de IA. Se sugiere activar alertas preventivas.</p>
-              </div>
-              <span class="tag tag-warning">Control</span>
-            </div>
-            <div id="critical-alert-detail" class="recommendation-detail">
-              <strong>Acciones disponibles</strong>
-              <div class="recommendation-actions">
-                <select class="action-select">
-                  <option>Seleccionar</option>
-                  <option>Crear alerta</option>
-                  <option>Bloquear registros incompletos</option>
-                  <option>Solicitar corrección manual</option>
-                </select>
-                <select class="action-select">
-                  <option>Condición</option>
-                  <option>Campo vacío</option>
-                  <option>Valor inválido</option>
-                  <option>Formato incorrecto</option>
-                </select>
-                <select class="action-select">
-                  <option>Prioridad</option>
-                  <option>Alta</option>
-                  <option>Media</option>
-                  <option>Baja</option>
-                </select>
-              </div>
-            </div>
-          </div>
-
-          <div class="next-area">
-            <button class="btn btn-secondary" data-target="results">Atrás</button>
-            <button class="btn btn-primary" data-target="automation">Activar automatización</button>
-          </div>
-        </section>
-
-        <section id="automation" class="screen">
-          <div class="screen-header">
-            <h2>Automatiza la calidad de tus datos</h2>
-            <p>El usuario puede activar reglas simples para mantener los datos limpios de forma continua, evitando retrabajo antes de cada análisis.</p>
-          </div>
-
-          <div class="automation-panel">
-            <div class="automation-card">
-              <div class="toggle-row">
-                <div>
-                  <strong>Limpieza automática</strong><br />
-                  <span class="microcopy">Estandariza campos y elimina duplicados.</span>
-                </div>
-                <div class="switch" aria-label="Automatización activada"></div>
-              </div>
-              <div class="toggle-row">
-                <div>
-                  <strong>Alertas preventivas</strong><br />
-                  <span class="microcopy">Notifica cuando baja la calidad de datos.</span>
-                </div>
-                <div class="switch" aria-label="Alertas activadas"></div>
-              </div>
-              <div class="toggle-row">
-                <div>
-                  <strong>Reporte semanal</strong><br />
-                  <span class="microcopy">Envía resumen al equipo de analítica.</span>
-                </div>
-                <div class="switch" aria-label="Reporte activado"></div>
-              </div>
-            </div>
-
-            <div class="automation-card">
-              <h3 style="margin-top:0;">Próximas ejecuciones</h3>
-              <div class="timeline">
-                <div class="timeline-item"><span class="dot"></span><div><strong>Hoy 6:00 p.m.</strong><br />Revisión de duplicados en CRM.</div></div>
-                <div class="timeline-item"><span class="dot"></span><div><strong>Mañana 8:00 a.m.</strong><br />Validación de campos obligatorios.</div></div>
-                <div class="timeline-item"><span class="dot"></span><div><strong>Viernes 5:00 p.m.</strong><br />Reporte de calidad para equipo de analítica.</div></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="next-area">
-            <button class="btn btn-secondary" data-target="recommendations">Atrás</button>
-            <button class="btn btn-primary" data-target="home">Finalizar demo</button>
-          </div>
-        </section>
+        
       </section>
     </section>
   </main>
 
-  <script>
-    const buttons = document.querySelectorAll('[data-target]');
-    const screens = document.querySelectorAll('.screen');
-    const navButtons = document.querySelectorAll('.nav button');
-    const connectors = document.querySelectorAll('.connector[data-source]');
-    const sourcePanels = document.querySelectorAll('.source-panel');
-
-    function showScreen(target) {
-      screens.forEach(screen => {
-        screen.classList.toggle('active', screen.id === target);
-      });
-
-      navButtons.forEach(button => {
-        button.classList.toggle('active', button.dataset.target === target);
-      });
-    }
-
-    function showSourcePanel(source) {
-      sourcePanels.forEach(panel => {
-        panel.classList.toggle('active', panel.id === `${source}-panel`);
-      });
-
-      connectors.forEach(connector => {
-        connector.classList.toggle('selected', connector.dataset.source === source);
-      });
-    }
-
-    buttons.forEach(button => {
-      button.addEventListener('click', () => {
-        showScreen(button.dataset.target);
-      });
-    });
-
-    connectors.forEach(connector => {
-      connector.addEventListener('click', () => {
-        showSourcePanel(connector.dataset.source);
-      });
-    });
-
-    const recommendations = document.querySelectorAll('.recommendation[data-recommendation]');
-    const recommendationDetails = document.querySelectorAll('.recommendation-detail');
-
-    recommendations.forEach(recommendation => {
-      recommendation.addEventListener('click', () => {
-        const detailId = `${recommendation.dataset.recommendation}-detail`;
-        recommendationDetails.forEach(detail => {
-          detail.classList.toggle('active', detail.id === detailId);
-        });
-      });
-    });
-  </script>
 </body>
 </html>
